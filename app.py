@@ -1,3 +1,5 @@
+import random
+
 import pandas as pd
 import streamlit as st
 
@@ -73,7 +75,42 @@ datos_curiosos = [
 for dato in datos_curiosos:
     st.markdown(f"- {dato}")
 
-# 5. Botón de globos
+# 5. Botón de pokébolas
 st.header("5. ¡Celebremos!")
-if st.button("Lanzar globos 🎈"):
-    st.balloons()
+if st.button("Lanzar pokébolas 🔴⚪"):
+    # Cada pokébola es un círculo dibujado con CSS: mitad roja, franja
+    # negra, mitad blanca y un botón blanco al centro. Caen desde arriba
+    # girando, cada una en una posición y con una velocidad al azar.
+    pokebolas = "".join(
+        f'<div class="pokebola" style="left:{random.randint(0, 95)}vw;'
+        f"animation-delay:{random.uniform(0, 1.5):.2f}s;"
+        f'animation-duration:{random.uniform(2.5, 4.5):.2f}s"></div>'
+        for _ in range(25)
+    )
+    st.markdown(
+        """
+        <style>
+        .pokebola {
+            position: fixed; top: -60px; z-index: 9999;
+            width: 44px; height: 44px; border-radius: 50%;
+            border: 3px solid #222; box-sizing: border-box;
+            background: linear-gradient(#e3350d 0 45%, #222 45% 55%, #fff 55%);
+            pointer-events: none; opacity: 0;
+            animation-name: caer; animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+        .pokebola::after {
+            content: ""; position: absolute; top: 50%; left: 50%;
+            width: 12px; height: 12px; transform: translate(-50%, -50%);
+            border-radius: 50%; background: #fff; border: 3px solid #222;
+        }
+        @keyframes caer {
+            0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+            90%  { opacity: 1; }
+            100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
+        }
+        </style>
+        """
+        + pokebolas,
+        unsafe_allow_html=True,
+    )
