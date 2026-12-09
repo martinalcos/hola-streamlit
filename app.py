@@ -3,6 +3,40 @@ import streamlit as st
 
 # Configuración de la página
 st.set_page_config(page_title="Hola mundo de Martín", page_icon="👋")
+
+# Botón para cambiar entre tema oscuro y claro
+TEMAS = {
+    "oscuro": {"fondo": "#0e1117", "texto": "#fafafa", "caja": "#262730"},
+    "claro": {"fondo": "#ffffff", "texto": "#31333f", "caja": "#f0f2f6"},
+}
+tema_base_oscuro = st.context.theme.type == "dark"  # tema del visitante
+oscuro = st.toggle("🌙 Tema oscuro", value=tema_base_oscuro)
+colores = TEMAS["oscuro" if oscuro else "claro"]
+# La gráfica y el mapa usan el tema base de Streamlit; si el visitante
+# eligió el otro tema, se invierten sus colores para que combinen.
+filtro = "invert(1) hue-rotate(180deg)" if oscuro != tema_base_oscuro else "none"
+st.markdown(
+    f"""
+    <style>
+    .stApp, [data-testid="stHeader"] {{
+        background-color: {colores["fondo"]};
+    }}
+    .stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp li, .stApp label,
+    [data-testid="stHeader"] button {{
+        color: {colores["texto"]};
+    }}
+    [data-testid="stVegaLiteChart"], [data-testid="stDeckGlJsonChart"] {{
+        filter: {filtro};
+    }}
+    .stApp input {{
+        background-color: {colores["caja"]};
+        color: {colores["texto"]};
+    }}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("Hola mundo de Martín 👋")
 
 # 1. Saludo personalizado
